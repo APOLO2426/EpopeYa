@@ -1,7 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useAuth } from "@/modules/auth/hooks/useAuth"
 import { service_capitulo_completarTest } from "../services/service_capitulo_completarTest"
-import { chapterQueryKeys, profileQueryPrefix } from "../utils/chapterQueryKeys"
+import {
+  chapterQueryKeys,
+  collectibleQueryPrefix,
+  profileQueryPrefix,
+} from "../utils/chapterQueryKeys"
 import { getChapterErrorMessage } from "../utils/getChapterErrorMessage"
 
 export function useAnswerTest(capituloId: string) {
@@ -19,6 +23,8 @@ export function useAnswerTest(capituloId: string) {
       if (result.monedas_otorgadas > 0) {
         void queryClient.invalidateQueries({ queryKey: profileQueryPrefix })
       }
+      // La pregunta pudo entregar un coleccionable.
+      void queryClient.invalidateQueries({ queryKey: collectibleQueryPrefix })
     },
   })
 

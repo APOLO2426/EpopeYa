@@ -22,7 +22,8 @@ Esta sera tu memoria entre sesiones, con un maximo de ~50 lineas: resume o modif
 - Emociones mascota: feliz, enojada, curiosa. ropa.categoria: cabeza, torso, piernas, pies, accesorio.
 ## Pendiente
 - Economia: el doc pide monedas por racha + recarga horaria, 10 boletos cada 7 dias, reintento de trivia con monedas y compra de eras. La BD no. Confirmar antes de cambiar.
-- Trivia cap 1 CARGADA (migracion `capitulo_1_trivia`): 3 preguntas en public.test, 3 opciones c/u, correctas en private.test_respuesta (b, c, a), 10 monedas c/u (valor provisional). Interfaz hecha. Falta: coleccionable de la campana (no hay filas en coleccionable) y modelo .glb. completar_test premia por pregunta; el doc pide premio al acertar todas: confirmar.
+- Trivia cap 1 CARGADA (migracion `capitulo_1_trivia`): 3 preguntas, 10 monedas c/u (provisional). Interfaz hecha. Premio: coleccionable "Campana de la Libertad" (migracion `capitulo_1_campana_coleccionable`, agrega columna `coleccionable.modelo_3d`), en la ultima pregunta por id; entregado retroactivamente a 2 usuarios que ya tenian las 3.
+- 3D: `src/components/shared/three/` = CollectibleViewer (lazy, canvas + OrbitControls + boton de accion) + modelRegistry (clave = coleccionable.modelo_3d) + models/CampanaLibertad (port a R3F del HTML del usuario, sin CDN). Nuevos modelos: agregar componente y entrada en el registro.
 - Config manual de Google provider en Supabase (ver MEMORY de auth).
 - Bundle de 638 KB (>500): code-split cuando haya mas pantallas, sobre todo 3D.
 ## Integraciones

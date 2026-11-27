@@ -81,6 +81,7 @@ export function TriviaScreen({
 
       {trivia.status === "finished" && (
         <TriviaResults
+          capituloId={capituloId}
           total={trivia.total}
           earnedCoins={trivia.earnedCoins}
           wasAlreadyCompleted={trivia.wasAlreadyCompleted}

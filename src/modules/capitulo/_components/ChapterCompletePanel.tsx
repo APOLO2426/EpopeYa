@@ -19,7 +19,8 @@ export function ChapterCompletePanel({
         </span>
         <h2 className="text-xl font-bold">¡Capítulo completado!</h2>
         <p className="text-sm text-muted-foreground">
-          Demuestra lo que aprendiste y gana monedas en la trivia.
+          Demuestra lo que aprendiste en la trivia: gana monedas y una reliquia
+          para tu colección.
         </p>
       </div>
       <div className="flex flex-col gap-2">
