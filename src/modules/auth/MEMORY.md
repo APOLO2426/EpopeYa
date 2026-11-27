@@ -13,11 +13,14 @@ Spec: `specs/authteticacion/01-screen-login/requirements.md` (Google). Por pedid
 ## Decisiones
 - Persistencia: cliente `src/lib/supabase.ts` con persistSession, autoRefreshToken, PKCE. El estado llega por `onAuthStateChange` (INITIAL_SESSION).
 - Sin router: `App.tsx` muestra `AuthLoader` / `Auth` / `Home` segun sesion. Si se agrega router, mover el guard a rutas.
-- Registro por correo: password min 8 (zod); mensaje neutro "Revisa tu correo" si Supabase exige confirmacion (no revela si el correo existe).`n- `useSignOut` limpia el cache de TanStack Query.
-- `zod` se importa pero NO esta en package.json (viene transitivo): pendiente `npm install zod` con aprobacion.
+- Registro por correo: password min 8 (zod); mensaje neutro "Revisa tu correo" si Supabase exige confirmacion (no revela si el correo existe).
+- `useSignOut` limpia el cache de TanStack Query.
+- `zod` 4.6.7 ya declarado en package.json.
 
-## Pendiente (configuracion manual en Supabase/Google)`n- Auth > Providers > Email: decidir si se exige confirmar correo (hoy lo define el dashboard).
+## Pendiente (configuracion manual en Supabase/Google)
+- Auth > Providers > Email: decidir si se exige confirmar correo (hoy lo define el dashboard).
 - Activar proveedor Google en Auth > Providers (Client ID y Secret de Google Cloud).
 - Authorized redirect URI en Google Cloud: `https://fnzmutmetwhpealkocbm.supabase.co/auth/v1/callback`.
 - Agregar la URL del front (ej. `http://localhost:5173`) en Auth > URL Configuration > Redirect URLs.
 - Desactivar Anonymous sign-ins (recordar al usuario).
+
