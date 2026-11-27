@@ -1,4 +1,4 @@
-import { LoaderCircle, Play, RotateCcw, Trophy } from "lucide-react"
+import { ListChecks, LoaderCircle, Play, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { Capitulo, EstadoProgreso } from "../types/capitulo.types"
 import { InlineError } from "./InlineError"
@@ -12,6 +12,7 @@ type ChapterIntroProps = {
   eraNombre: string
   estado: EstadoProgreso | null
   onStart: () => void
+  onOpenTrivia: () => void
   onExit: () => void
   isPending: boolean
   errorMessage: string | null
@@ -20,7 +21,7 @@ type ChapterIntroProps = {
 const ctaByEstado = {
   nuevo: { label: "Comenzar", icon: Play },
   en_progreso: { label: "Continuar", icon: RotateCcw },
-  completado: { label: "Ver el final", icon: Trophy },
+  completado: { label: "Ir a la trivia", icon: ListChecks },
   bloqueado: { label: "Comenzar", icon: Play },
 } as const
 
@@ -29,12 +30,15 @@ export function ChapterIntro({
   eraNombre,
   estado,
   onStart,
+  onOpenTrivia,
   onExit,
   isPending,
   errorMessage,
 }: ChapterIntroProps) {
   const cta = ctaByEstado[estado ?? "nuevo"]
   const Icon = cta.icon
+  // Capitulo ya completado: se va directo a la trivia (sin repetir el final).
+  const handlePrimary = estado === "completado" ? onOpenTrivia : onStart
 
   return (
     <SceneFrame>
@@ -59,7 +63,7 @@ export function ChapterIntro({
         <Button
           size="lg"
           className="h-12 w-full text-base"
-          onClick={onStart}
+          onClick={handlePrimary}
           disabled={isPending}
         >
           {isPending ? <LoaderCircle className="animate-spin" /> : <Icon />}

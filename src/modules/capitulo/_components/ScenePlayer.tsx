@@ -13,6 +13,7 @@ import { SceneTopBar } from "./SceneTopBar"
 type ScenePlayerProps = {
   escena: Escena
   capituloNombre: string
+  onStartTrivia: () => void
   onExit: () => void
 }
 
@@ -20,6 +21,7 @@ type ScenePlayerProps = {
 export function ScenePlayer({
   escena,
   capituloNombre,
+  onStartTrivia,
   onExit,
 }: ScenePlayerProps) {
   const { step, advance } = useScenePlayback(escena)
@@ -70,7 +72,7 @@ export function ScenePlayer({
       )}
 
       {step === "accion" && escena.es_final && (
-        <ChapterCompletePanel onExit={onExit} />
+        <ChapterCompletePanel onStartTrivia={onStartTrivia} onExit={onExit} />
       )}
 
       {step === "accion" && escena.es_consecuencia && (

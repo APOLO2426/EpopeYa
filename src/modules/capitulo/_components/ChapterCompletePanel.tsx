@@ -1,8 +1,16 @@
-import { Trophy } from "lucide-react"
+import { ListChecks, Trophy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ScenePanel } from "./ScenePanel"
 
-export function ChapterCompletePanel({ onExit }: { onExit: () => void }) {
+type ChapterCompletePanelProps = {
+  onStartTrivia: () => void
+  onExit: () => void
+}
+
+export function ChapterCompletePanel({
+  onStartTrivia,
+  onExit,
+}: ChapterCompletePanelProps) {
   return (
     <ScenePanel>
       <div className="flex flex-col items-center gap-2 text-center">
@@ -11,12 +19,22 @@ export function ChapterCompletePanel({ onExit }: { onExit: () => void }) {
         </span>
         <h2 className="text-xl font-bold">¡Capítulo completado!</h2>
         <p className="text-sm text-muted-foreground">
-          Muy pronto podrás responder la trivia y ver la campana en 3D.
+          Demuestra lo que aprendiste y gana monedas en la trivia.
         </p>
       </div>
-      <Button size="lg" className="h-12 w-full text-base" onClick={onExit}>
-        Volver a las eras
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button
+          size="lg"
+          className="h-12 w-full text-base"
+          onClick={onStartTrivia}
+        >
+          <ListChecks />
+          Responder la trivia
+        </Button>
+        <Button variant="ghost" className="h-11 w-full" onClick={onExit}>
+          Más tarde
+        </Button>
+      </div>
     </ScenePanel>
   )
 }

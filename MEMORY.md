@@ -7,7 +7,7 @@ Esta sera tu memoria entre sesiones, con un maximo de ~50 lineas: resume o modif
 - src/modules/<modulo>/{services,hooks,types,utils,context,_components,<modulo>.tsx}: services solo Supabase, un hook por service, types zod reflejan la BD. Componentes generales en src/components/shared.
 - Modulo auth hecho (Google + correo/password, contexto de sesion). Ver src/modules/auth/MEMORY.md.
 - Modulo eras hecho: 5 eras oficiales, solo 'el-grito-de-la-fundacion' disponible. Ver src/modules/eras/MEMORY.md.
-- Modulo capitulo hecho (sin verificar en navegador): intro del capitulo, lector de escenas (narrador -> mascota -> decision), desvios con "Volver a decidir", panel de capitulo completado. Usa RPC iniciar_capitulo, registrar_decision, continuar_desde_consecuencia. Pantalla completa sin header. Falta su MEMORY.md propio.
+- Modulo capitulo hecho, ciclo completo (sin verificar en navegador): portada -> escenas y decisiones -> desvios -> capitulo completado -> trivia -> resultados. Ver src/modules/capitulo/MEMORY.md.
 - Home (App.tsx): header con nombre + boletos + monedas (`shared/StatBadge`) + cerrar sesion; al elegir era monta `Capitulo`.
 ## Diseno
 - Paleta Chinchilla Diplomatica en src/index.css (tokens shadcn): fondo #F1F5F9, card #E2E8F0, texto #334155, bordes #94A3B8, primary #475569, secondary #F8C6B6, destructive #D97706, muted-foreground #64748B. Modo oscuro derivado.
@@ -22,7 +22,7 @@ Esta sera tu memoria entre sesiones, con un maximo de ~50 lineas: resume o modif
 - Emociones mascota: feliz, enojada, curiosa. ropa.categoria: cabeza, torso, piernas, pies, accesorio.
 ## Pendiente
 - Economia: el doc pide monedas por racha + recarga horaria, 10 boletos cada 7 dias, reintento de trivia con monedas y compra de eras. La BD no. Confirmar antes de cambiar.
-- Trivia + reliquia 3D (campana) del capitulo 1: faltan preguntas, respuestas y modelo .glb.
+- Trivia cap 1 CARGADA (migracion `capitulo_1_trivia`): 3 preguntas en public.test, 3 opciones c/u, correctas en private.test_respuesta (b, c, a), 10 monedas c/u (valor provisional). Interfaz hecha. Falta: coleccionable de la campana (no hay filas en coleccionable) y modelo .glb. completar_test premia por pregunta; el doc pide premio al acertar todas: confirmar.
 - Config manual de Google provider en Supabase (ver MEMORY de auth).
 - Bundle de 638 KB (>500): code-split cuando haya mas pantallas, sobre todo 3D.
 ## Integraciones
