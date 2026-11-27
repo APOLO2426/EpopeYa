@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# VARIABLES DE ENTORNO
+.env
+
+#AI
+.kiro
+docs
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
